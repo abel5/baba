@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form action="">
+     <input type="text" id="name" placeholder="Enter your name" required>
+     <input type="number" id="studid" placeholder="Enter your id" required>
+     <input type="email" id="email" placeholder="Enter your email" required>
+     <input type="tel" id="pnum" placeholder="Enter your phone" required>
+     <input type="number" id="age" placeholder="Enter your age" required>
+     <input type="password" id="password" placeholder="Enter your password" required>
+     <input type="password" id="Cpassword" placeholder="Confirm password" required>
+       
+     <button type="submit" id="check">Check Strength</button>
+    </form>
+
+    <script>
+     
+     const sName=document.getElementById("name");
+     const sId=document.getElementById("studid");
+     const sEmail=document.getElementById("email");
+     const sPhone=document.getElementById("pnum");
+     const age=document.getElementById("age");
+     const oPassword=document.getElementById("password");
+     const cPassword=document.getElementById("Cpassword");
+
+     const checkBtn=document.getElementById("check");
+               
+    
+     checkBtn.addEventListener("click",function(){
+       
+        if(sName.value.trim()===""){
+             alert("enter name");
+             return;
+
+        } else if(sName.value.length<3){
+            alert("name must be >=3");
+            return;
+        };
+
+        if(sId.value.trim()===""){
+            alert("please enter id number");
+            return;
+        }
+     
+        if(sEmail.value.trim()===""){
+               alert("enter your email");
+               return;
+        }else if(!sEmail.value.includes("@")||(!sEmail.value.includes("."))){
+        alert("invalid email");
+        return;
+       };
+
+         if(sPhone.value.trim()===""){
+            alert("enter your phone");
+            return;
+         }else if(sPhone.value.length!==10){
+            alert("invalid phone");
+            return;
+        };
+
+     if(age.value.trim()===""){
+        alert("enter your age!");
+        return;
+
+     } else if (Number(age.value<1)||Number(age.value>100)){
+        alert("invalid age");
+        return;
+       };
+
+        
+
+       if(oPassword.value===""){
+           alert(" enter new password");
+           return;
+       } else if(oPassword.value.length<8){
+            alert(" password must be >=8");
+            return;
+        };
+
+
+       if(cPassword.value===""){
+        alert("enter conformetion password");
+        return;
+       } else if(cPassword.value!==oPassword.value){
+        alert("must much to original password");
+        return;
+       } ;
+
+        alert("registretion seccessfully");
+    
+     })
+
+    </script>
+</body>
+</html>

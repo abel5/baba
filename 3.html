@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+    <input type="password"  id="password" required>
+    </form>
+    <p id="error"></p>
+
+    <script>
+      
+      const pass=document.getElementById("password");
+      const errorText=document.getElementById("error");
+
+    pass.addEventListener("input",function(event){
+          event.preventDefault();
+
+         let password = pass.value;
+
+    let hasLength = password.length >= 8;
+    let hasUppercase = /[A-Z]/.test(password);
+    let hasLowercase = /[a-z]/.test(password);
+    let hasDigit = /[0-9]/.test(password);
+    let hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+       
+         errorText.textContent="";
+         errorText.style.color="red";
+
+        if(password.value===""){
+            alert("enter your password!");
+            return;
+        } else if(!hasLength){
+            errorText.textContent="must be 8";
+        } else if(!hasUppercase){
+            errorText.textContent="Must Contain upperCase";
+        } else if(!hasLowercase){
+            errorText.textContent="Must Contain lowerCase";
+        } else if(!hasDigit){
+            errorText.textContent="Must Contain digit";
+        } else if(!hasSpecial){
+            errorText.textContent="Must include special character";
+        } else{
+            errorText.textContent="Password is strong";
+            errorText.style.color="Green";
+        }
+      })
+
+
+
+    </script>
+</body>
+</html>
